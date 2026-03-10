@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaila Management - Library System</title>
+    <link rel="stylesheet" href="manageBooksStyle.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="logo">
+        <a href="./adminsHomePage.html">
+          <h1>Kaila Management</h1>
+          </a>
+        </div>  
+      </div>
+    </header>
+
+    <!-- Section 1: Add and Display Books -->
+    <section id="about" class="about-section">
+      <!-- Section 1.1: Add-->
+      <div class="container">
+        <div class="menu-bar">
+            <button class="add" onclick="add()">Add Book</button>
+            <button class="refresh">Refresh</button>
+            <button class="sort" >Sort By</button>
+            <button class="delete" onclick="deleteAll()">Delete All</button>
+            <button class="delete" onclick="deleteSelected()">Delete Selected</button>
+            <div class="search-container">
+              <input 
+                  type="text" 
+                  id="searchInput" 
+                  placeholder="Search by title, author, or genre..." 
+                  oninput="handleSearch()"
+              >
+              <button class="search-btn" onclick="handleSearch()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#555">
+                      <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                  </svg>
+              </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1.2: Display Books -->
+       <div class="containerTable">
+            <h2>Book List</h2>
+            <table class="book-table">
+              <thead class="table-header">
+                <tr>
+                  <th>Select</th>
+                  <th>Cover</th>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th>Genre</th>
+                  <th>Total Copies</th>
+                  <th>Available Copies</th>
+                  <th>Reserved Copies</th>
+                  <th>Times Borrowed</th>
+                  <th>Added Date</th>
+                </tr>
+              </thead>
+              <tbody id="bookList" class="table-body">
+                <!-- Will be populated dynamically -->
+              </tbody>
+            </table>
+        </div>
+
+       
+    </section>
+
+    <!-- Section 1.5: Add Form -->
+    <!-- Add to existing HTML -->
+<div class="modal-overlay" id="addForm">
+  <div class="modal-container">
+    <form id="addBookForm" class="modal-content" enctype="multipart/form-data">
+      <div class="modal-header">
+        <h2>Add New Book</h2>
+        <button type="button" class="close-btn" onclick="closeForm()" aria-label="Close form">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Title Field -->
+        <div class="form-group">
+          <label for="title" class="form-label">
+
+            <span>Title *</span>
+          </label>
+          <input type="text" id="title" name="title" class="form-input" 
+                 placeholder="Enter book title" required
+                 minlength="2" maxlength="100"
+                 pattern="[A-Za-z0-9\s\-&',]+"
+                 title="Only letters, numbers, and basic punctuation">
+          <div class="error-message" id="titleError"></div>
+        </div>
+
+        <!-- Author Field with Validation -->
+        <div class="form-group">
+          <label for="author" class="form-label">
+            
+            <span>Author *</span>
+          </label>
+          <input type="text" id="author" name="author" class="form-input" 
+                 placeholder="Enter author name" required
+                 pattern="^[A-Za-z\s\-.,]+$"
+                 title="Author name can only contain letters, spaces, and basic punctuation">
+          <div class="error-message" id="authorError"></div>
+        </div>
+
+        <!-- Genre Dropdown with Custom Input -->
+        <div class="form-group">
+          <label for="genre" class="form-label">
+            
+            <span>Genre *</span>
+          </label>
+          <div class="genre-select">
+            <select id="genre" name="genre" class="form-input" required>
+              <option value="">Select a genre</option>
+              <option>Fiction</option>
+              <option>Non-Fiction</option>
+              <option>Science Fiction</option>
+              <option>Fantasy</option>
+              <option>Mystery</option>
+              <option>Romance</option>
+              <option>Educational</option>
+              <option>Other</option>
+            </select>
+            <input type="text" id="customGenre" class="form-input" 
+                   placeholder="         Enter custom genre" style="display: none;">
+          </div>
+          <div class="error-message" id="genreError"></div>
+        </div>
+
+        <!-- Copies Field -->
+        <div class="form-group">
+          <label for="copies" class="form-label">
+           Copies *
+          </label>
+          <input type="number" id="copies" name="copies" class="form-input"
+                 placeholder="Enter number of copies" required
+                 min="1" max="100" value="1">
+          <div class="error-message" id="copiesError"></div>
+        </div>
+
+        <!-- Enhanced File Upload -->
+        <div class="form-group">
+          <label>Book Cover:</label>
+          <div class="upload-container">
+            <input type="file" id="coverUpload" name="bookCover" accept="image/*">
+            <span class="error-message" id="fileError"></span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" onclick="closeForm()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-submit" id="submitBtn">
+          <span class="btn-text">Add Book</span>
+          <div class="spinner hidden" id="spinner"></div>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+   
+
+    <!-- Footer Section -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> info@kailamanagement.com</p>
+          <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> 123 Library Lane, City,
+            Country
+          </p>
+        </div>
+        <div class="footer-content">
+          <h3>Quick Links</h3>
+          <ul class="list">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#">Register/Log In</a></li>
+          </ul>
+        </div>
+        <div class="footer-content">
+          <h3>Follow Us</h3>
+          <ul class="social-links">
+            <li>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- Bottom bar outside container for full width -->
+      <div class="bottom-bar">
+        <p>&copy; 2025 Kaila Management. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- JavaScript Files -->
+     <script>
+      window.onload = buildTable;
+     </script>
+    <script src="script.js"></script>
+    <script src="manageBooksScript.js"></script>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaila Management - User System</title>
+    <link rel="stylesheet" href="Style.css" />
+    <link rel="stylesheet" href="manageUsersStyle.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="logo">
+          <a href="./adminsHomePage.html">
+            <h1>Kaila Management</h1>
+          </a>
+        </div>  
+      </div>
+    </header>
+
+    <!-- User Management Section -->
+    <section id="users" class="user-section">
+      <div class="container">
+        <div class="menu-bar">
+            <button class="add">Add User</button>
+            <button class="refresh">Refresh</button>
+            <button class="sort">Sort</button>
+          </button>
+          <button id="deleteAllBtn" class="delete">Delete All Users</button>
+          <button class="delete" id="deleteSelectedBtn">Delete Selected</button>
+            <div class="search-container">
+              <input 
+                  type="text" 
+                  id="searchInput" 
+                  placeholder="Search by name..." 
+                  
+              >
+              <button class="search-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#555">
+                      <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                  </svg>
+              </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- User List Table -->
+       <div class="containerTable">
+            <h2>User List</h2>
+          <table class="user-table">
+            <thead class="table-header">
+              <tr>
+                <th>Select</th>
+                <th>First Name</th>
+                <th>Middle Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Password Changes</th>
+                <th>Borrowed Books</th>
+              </tr>
+            </thead>
+            <tbody id="userList" class="table-body"> 
+              <!-- User entries will be dynamically added here -->
+            </tbody>
+          </table>
+        </div>
+    </section>
+
+    <!-- Add User Form -->
+     <!-- Backdrop (hidden by default) -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="add-form-popup" id="addForm">
+      <form id="addUserForm" class="add-form-container">
+        <h2>Add User</h2>
+        
+        <div class="form-scrollable-content">
+          <label for="firstName"><b>First Name</b></label>
+          <input type="text" id="firstName" placeholder="Enter First Name" name="firstName" required />
+          
+          <label for="middleName"><b>Middle Initial</b></label>
+          <input type="text" id="middleName" placeholder="Enter Middle Name" name="middleName" />
+          
+          <label for="lastName"><b>Last Name</b></label>
+          <input type="text" id="lastName" placeholder="Enter Last Name" name="lastName" required />
+          
+          <label for="email"><b>Email</b></label>
+          <input type="email" id="email" placeholder="Enter Email" name="email" required />
+
+                  <!-- Add these new fields -->
+          <label for="email"><b>Password</b></label>
+          <div class="password-container">
+            <input type="password" id="password" placeholder="Enter Password" name="password" required />
+            <i class="fas fa-eye toggle-password" aria-label="Show password"></i>
+          </div>
+
+          <!-- For Confirm Password field -->
+          <div class="password-container">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+            <i class="fas fa-eye toggle-password" aria-label="Show password"></i>
+          </div>
+          
+          <label for="role"><b>Role</b></label>
+          <select id="role" name="role" required>
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="librarian">Librarian</option>
+            <option value="member">Member</option>
+          </select>
+        </div>
+        
+        <div class="form-buttons">
+          <button type="submit" class="btn">Submit</button>
+          <button type="button" class="btn cancel" id="closeFormButton">Close</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Click Functionality -->
+    <div id="userContextMenu" style="display: none; position: absolute; background: white; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); z-index: 1000; padding: 5px 0;">
+      <div class="context-menu-item" data-action="edit">Edit User</div>
+      <div class="context-menu-item" data-action="delete">Delete User</div>
+  </div>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> info@kailamanagement.com</p>
+          <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> 123 Library Lane, City,
+            Country
+          </p>
+        </div>
+        <div class="footer-content">
+          <h3>Quick Links</h3>
+          <ul class="list">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#">Register/Log In</a></li>
+          </ul>
+        </div>
+        <div class="footer-content">
+          <h3>Follow Us</h3>
+          <ul class="social-links">
+            <li>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <p>&copy; 2025 Kaila Management. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
+    
+    <script src="manageUsersScript.js"></script> <!-- Changed from manageBooksScript.js -->
+    <div id="loadingOverlay">
+      <div class="loading-spinner"></div>
+  </div>
+  </body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaila Library - Borrower Portal</title>
+    <link rel="stylesheet" href="borrowersHomePageStyle.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="logo">
+          <h1>Kaila Management</h1>
+        </div>  
+        <nav>
+          <div class="account-dropdown">
+            <button class="account-toggle">
+              <i class="fas fa-user-circle"></i> My Account
+              <i class="fas fa-caret-down"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#" onclick="showModal('profile')">Profile Settings</a>
+              <a href="#" onclick="showModal('password')">Change Password</a>
+              <a href="#" onclick="showModal('borrowed')">Borrowed History</a>
+              <a href="#" onclick="loadUserReserves()">My Reserves</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="hideModal('profile')">&times;</span>
+        <h2 class="section-title">Profile Settings</h2>
+        <form id="profileForm" class="account-form">
+          <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" required>
+          </div>
+          <div class="form-group">
+            <label for="middleName">Middle Name:</label>
+            <input type="text" id="middleName" name="middleName">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="hideModal('profile')">Cancel</button>
+            <button type="submit" class="btn-save">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Password Modal -->
+<div id="passwordModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="hideModal('password')">&times;</span>
+    <h2 class="section-title">Change Password</h2>
+    <div class="form-error-general"></div> 
+    <form id="passwordForm" class="account-form" onsubmit="return false">
+      <div class="form-group">
+        <label for="currentPassword">Current Password:</label>
+        <div class="password-container">
+          <input type="password" id="currentPassword" required>
+          <i class="fas fa-eye toggle-password"></i>
+          <i class="fas fa-lock"></i>
+        </div>
+        <!-- Add error container -->
+      </div>
+      <div class="form-group">
+        <label for="newPassword">New Password:</label>
+         <div class="password-container">
+          <input type="password" id="newPassword" required minlength="8">
+          <i class="fas fa-eye toggle-password"></i>
+          <i class="fas fa-lock"></i>
+        </div>
+      </div>
+
+    
+      <div class="form-group">
+        <label for="confirmPassword">Confirm New Password:</label>
+        <div class="password-container">
+          <input type="password" id="confirmPassword" required>
+          <i class="fas fa-eye toggle-password"></i>
+          <i class="fas fa-lock"></i>
+        </div>
+        <div class="error-container" data-for="confirmPassword"></div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" onclick="hideModal('password')">Cancel</button>
+        <button type="submit" class="btn-save">Change Password</button>
+        <button type="submit" hidden aria-hidden="true"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    <!-- Borrowed History Modal -->
+    <div id="borrowedModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="hideModal('borrowed')">&times;</span>
+        <h2 class="section-title">Borrowed History</h2>
+        <div id="borrowedBooks" class="borrowed-list"></div>
+      </div>
+    </div>
+    <!-- Waitlist Modal -->
+    <div id="waitlistModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="hideModal('waitlist')">&times;</span>
+        <h3 class="modal-title">Book Waitlist</h3>
+        <div id="waitlistContent" class="waitlist-content"></div>
+      </div>
+</div>
+    </div>
+    <!-- Reserve Modal -->
+    <div id="reservesModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="hideModal('reserves')">&times;</span>
+        <h2>My Reserved Books</h2>
+        <div class="reserves-list" id="reservesList"></div>
+    </div>
+    </div>
+
+    <!-- Reservation List Modal -->
+    <div id="reservationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="hideModal('reservation')">&times;</span>
+        <h2 class="section-title">Reservation List</h2>
+        <div id="reservationContent"></div>
+      </div>
+    </div>
+
+    
+
+
+    <!-- Add this new modal after the other modals -->
+<!-- Advanced Search Modal -->
+<div id="advancedSearchModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="hideModal('advancedSearch')">&times;</span>
+    <h2 class="section-title">Advanced Book Search</h2>
+    <form id="advancedSearchForm" class="account-form">
+      <div class="form-group">
+        <label for="searchTitle">Title Contains:</label>
+        <input type="text" id="searchTitle" name="title">
+      </div>
+      <div class="form-group">
+        <label for="searchAuthor">Author:</label>
+        <input type="text" id="searchAuthor" name="author">
+      </div>
+      <div class="form-group">
+    <label for="searchGenre">Genre:</label>
+    <select id="searchGenre" name="genre">
+        <option value="">All Genres</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Non-Fiction">Non-Fiction</option>
+        <option value="Science Fiction">Science Fiction</option>
+        <option value="Mystery">Mystery</option>
+        <option value="Romance">Romance</option>
+        <option value="Fantasy">Fantasy</option>
+        <option value="Other">Other (Specify Below)</option>
+    </select>
+    <label for="searchGenre">     </label>
+    <input type="text" 
+           id="customGenre" 
+           class="custom-genre-input"
+           placeholder="Enter custom genre"
+           style="display: none;">
+</div>
+      <div class="form-group">
+        <label for="copiesAvailable">Minimum Copies Available:</label>
+        <input type="number" id="copiesAvailable" name="copies" min="0">
+      </div>
+      <div class="form-group">
+        <label for="minBorrows">Minimum Times Borrowed:</label>
+        <input type="number" id="minBorrows" name="borrowedCount" min="0">
+      </div>
+      <div class="form-group">
+        <label for="dateAdded">Added After:</label>
+        <input type="date" id="dateAdded" name="createdAt">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" onclick="hideModal('advancedSearch')">Cancel</button>
+        <button type="submit" class="btn-save">Search</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    <!-- Main Book Display Section -->
+    <section class="browse-section" id="browse">
+      <div class="container">
+        <h2 class="section-title">Browse All Books</h2>
+    
+        <!-- Combined Filter Controls -->
+        <div class="filter-controls">
+          <!-- Single Search Bar -->
+          <div class="search-container">
+            <div class="search-bar">
+              <input type="text" id="searchInput" placeholder="Search books...">
+              <button class="search-btn">Search</button>
+              <button class="advanced-search-btn" onclick="showModal('advancedSearch')">Advanced Search</button>
+            </div>
+          </div>
+          
+          <!-- Filter Dropdown -->
+          <div class="sort-filter">
+            <select id="bookFilter" class="filter-dropdown">
+              <option value="all">All Books (A-Z)</option>
+              <option value="recommended">Recommended for You</option>
+              <option value="popular">Most Popular</option>
+              <option value="new">Date Added</option>
+            </select>
+          </div>
+        </div>
+    
+        <!-- Book Grid -->
+        <div class="book-cards" id="bookList"></div>
+        
+        <!-- Pagination -->
+        <div class="pagination" id="paginationControls"></div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-envelope"></i> info@kailalibrary.com</p>
+          <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> 123 Library Lane, City,
+            Country
+          </p>
+        </div>
+        <div class="footer-content">
+          <h3>Quick Links</h3>
+          <ul class="list">
+            <li><a href="#" onclick="showModal('profile')">My Profile</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-content">
+          <h3>Follow Us</h3>
+          <ul class="social-links">
+            <li>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <p>&copy; 2025 Kaila Library. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- JavaScript Files -->
+    <script src="borrowersHomePageScript.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+  </body>
+</html>
